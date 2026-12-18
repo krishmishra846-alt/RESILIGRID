@@ -1,0 +1,247 @@
+1
+00:00:04,000 --> 00:00:08,504
+Electricity powers our schools, community centres, and essential services.
+
+2
+00:00:08,504 --> 00:00:12,643
+But what happens when the electricity grid suddenly fails? Can solar
+
+3
+00:00:12,643 --> 00:00:16,660
+panels and battery storage keep these facilities running? We built
+
+4
+00:00:16,660 --> 00:00:20,920
+ResiliGrid to explore and solve this challenge through engineering and
+
+5
+00:00:20,920 --> 00:00:21,590
+simulation.
+
+6
+00:00:23,390 --> 00:00:27,756
+Solar energy is not constant. Solar generation changes throughout the day
+
+7
+00:00:27,756 --> 00:00:32,003
+and with weather conditions. Electricity demand also changes throughout
+
+8
+00:00:32,003 --> 00:00:36,190
+the day. And when a grid outage happens, a building may lose access to
+
+9
+00:00:36,190 --> 00:00:40,318
+electricity even when it has solar panels and a battery. Planning the
+
+10
+00:00:40,318 --> 00:00:44,206
+right combination of solar generation and storage is therefore an
+
+11
+00:00:44,206 --> 00:00:46,000
+important engineering problem.
+
+12
+00:00:48,000 --> 00:00:52,472
+ResiliGrid is an interactive microgrid digital twin. It allows users to
+
+13
+00:00:52,472 --> 00:00:56,818
+design and test a small energy system before considering a real-world
+
+14
+00:00:56,818 --> 00:01:01,100
+installation. The platform brings together solar generation, battery
+
+15
+00:01:01,100 --> 00:01:05,446
+storage, electricity demand, and grid availability in one simulation.
+
+16
+00:01:05,446 --> 00:01:10,044
+Instead of just showing static statistics, it models how these components
+
+17
+00:01:10,044 --> 00:01:13,130
+interact over a complete twenty-four-hour period.
+
+18
+00:01:15,130 --> 00:01:19,651
+Users can configure the facility, weather conditions, solar capacity, and
+
+19
+00:01:19,651 --> 00:01:23,739
+battery specifications. We can also define how much electricity is
+
+20
+00:01:23,739 --> 00:01:28,136
+considered critical, meaning electricity needed for essential services.
+
+21
+00:01:28,136 --> 00:01:31,853
+For this experiment, we use a synthetic community centre, an
+
+22
+00:01:31,853 --> 00:01:36,374
+eight-kilowatt-peak solar system, and a sixteen-kilowatt-hour battery. We
+
+23
+00:01:36,374 --> 00:01:40,771
+also introduce a four-hour evening grid outage from eighteen hundred to
+
+24
+00:01:40,771 --> 00:01:44,983
+twenty-one hundred hours. These settings allow us to examine how the
+
+25
+00:01:44,983 --> 00:01:47,770
+system performs under challenging conditions.
+
+26
+00:01:49,770 --> 00:01:54,534
+Once the configuration is ready, ResiliGrid runs its simulation through a
+
+27
+00:01:54,534 --> 00:01:58,840
+Python FastAPI backend. The system calculates solar generation and
+
+28
+00:01:58,840 --> 00:02:03,017
+facility demand for every hour. It also tracks battery charging,
+
+29
+00:02:03,017 --> 00:02:07,519
+discharging, and state of charge. During scheduled grid outages, grid
+
+30
+00:02:07,519 --> 00:02:12,348
+imports are strictly restricted to zero. The simulation then evaluates two
+
+31
+00:02:12,348 --> 00:02:16,720
+different energy management strategies using the exact same inputs.
+
+32
+00:02:18,720 --> 00:02:23,138
+Here are the actual results returned by our simulation. We compare four
+
+33
+00:02:23,138 --> 00:02:27,495
+important measurements. First, critical-load service tells us how much
+
+34
+00:02:27,495 --> 00:02:32,100
+essential electricity demand is successfully supplied. Second, grid import
+
+35
+00:02:32,100 --> 00:02:36,456
+shows how much electricity the facility takes from the grid. Third, we
+
+36
+00:02:36,456 --> 00:02:41,061
+calculate an illustrative electricity cost using our synthetic time-of-use
+
+37
+00:02:41,061 --> 00:02:45,230
+tariff. Finally, unserved energy shows how much demand could not be
+
+38
+00:02:45,230 --> 00:02:49,711
+supplied. In this scenario, the optimized strategy maintains one hundred
+
+39
+00:02:49,711 --> 00:02:54,005
+percent critical-load service, while the baseline serves seventy-five
+
+40
+00:02:54,005 --> 00:02:58,610
+percent and leaves five point two kilowatt-hours of critical demand unmet.
+
+41
+00:03:01,110 --> 00:03:05,790
+The first strategy is a self-consumption-first baseline. It uses available
+
+42
+00:03:05,790 --> 00:03:10,027
+solar power and manages the battery using a conventional rule-based
+
+43
+00:03:10,027 --> 00:03:14,517
+approach. The second strategy uses constrained linear optimization with
+
+44
+00:03:14,517 --> 00:03:19,134
+the SciPy HiGHS solver. It chooses a battery schedule by considering grid
+
+45
+00:03:19,134 --> 00:03:23,813
+electricity costs, battery limits, outages, and unmet demand. An important
+
+46
+00:03:23,813 --> 00:03:28,304
+result is that better resilience does not always mean lower electricity
+
+47
+00:03:28,304 --> 00:03:32,920
+costs. In our example, the optimized strategy preserves ninety-nine point
+
+48
+00:03:32,920 --> 00:03:37,600
+two percent battery state of charge before the outage, compared to fifteen
+
+49
+00:03:37,600 --> 00:03:42,216
+percent in the baseline. It imports more grid electricity and costs more,
+
+50
+00:03:42,216 --> 00:03:46,454
+but protects essential demand. This demonstrates the real trade-off
+
+51
+00:03:46,454 --> 00:03:48,920
+between operating cost and reliability.
+
+52
+00:03:51,120 --> 00:03:55,904
+ResiliGrid also provides detailed hourly visualizations. We can examine
+
+53
+00:03:55,904 --> 00:04:00,824
+solar generation, total demand, critical demand, battery state of charge,
+
+54
+00:04:00,824 --> 00:04:05,675
+and grid imports across all twenty-four hours. The hourly dispatch table
+
+55
+00:04:05,675 --> 00:04:10,662
+gives us the exact power values used in the simulation and can be exported
+
+56
+00:04:10,662 --> 00:04:11,740
+as a CSV report.
+
+57
+00:04:13,540 --> 00:04:18,175
+Most importantly, we validate the engineering model. Both strategies are
+
+58
+00:04:18,175 --> 00:04:22,875
+checked for energy conservation, battery limits, grid outage constraints,
+
+59
+00:04:22,875 --> 00:04:27,188
+and valid power flows. ResiliGrid is an educational prototype using
+
+60
+00:04:27,188 --> 00:04:31,823
+synthetic scenarios, not a certified electrical design tool. Our goal is
+
+61
+00:04:31,823 --> 00:04:36,394
+to make energy system planning easier to understand through interactive
+
+62
+00:04:36,394 --> 00:04:39,870
+engineering simulation. This is ResiliGrid. Thank you.

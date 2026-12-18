@@ -11,8 +11,10 @@ ResiliGrid is an interactive **3D Microgrid Digital Twin & Resilience Optimizer*
 
 ## Live Demonstration
 
-- **Frontend (Vercel):** *Deployment in progress — URL will be added here after verification*
-- **Backend API (Vercel FastAPI):** *Deployment in progress — URL will be added here after verification*
+- **Frontend (Vercel):** https://resiligrid.vercel.app
+- **Backend API (Vercel FastAPI):** https://resiligrid-api.vercel.app
+- **API Health Check:** https://resiligrid-api.vercel.app/api/health
+- **API Docs (Swagger):** https://resiligrid-api.vercel.app/docs
 
 ---
 

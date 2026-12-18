@@ -1,0 +1,1 @@
+"""Synthetic scenario data package."""
